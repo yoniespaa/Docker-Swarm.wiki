@@ -72,7 +72,8 @@ Creacion de Dashboard
 
 *Generar un archivo yml con docker compose con el siguiente contenido:
 
-#vi compose.yml
+sudo nano compose.yml 
+/* insert */
 services:
   dashboard:
     image: charypar/swarm-dashboard //imagen que utilizaremos para el dashboard
