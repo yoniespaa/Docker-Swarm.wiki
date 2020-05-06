@@ -56,4 +56,30 @@ ONBOOT=yes
 
 * Verificamos que todos nuestros nodos hayan sido añadidos al clúster
 	docker node ls
+-----------------------------------------------------------------------------
+Creacion de Dashboard
 
+* Generar un archivo yml con docker compose con el siguiente contenido 
+# compose.yml
+version: "3"
+
+services:
+  dashboard:
+    image: charypar/swarm-dashboard //imagen que utilizaremos para el dashboard
+    volumes:
+    - "/var/run/docker.sock:/var/run/docker.sock" // compartiremos los volumenes
+    ports:
+    - 8081:8080 //exponemos los puertos
+    environment:
+      PORT: 8080 //puerto en donde se creará la variable de entorno
+    deploy:
+      replicas: 1 //número de replicas que queremos del dashboard
+      placement:
+        constraints:
+          - node.role == manager //se utilizara un master para establecer el Dashboard
+
+*Levantamos el servicio del Dashboard con la siguiente línea:
+	docker stack deploy -c compose.yml svc
+
+* creacion de replicas
+	docker service create --replicas 1 --name helloworld -p 8080:8080 alpine ping docker.com
