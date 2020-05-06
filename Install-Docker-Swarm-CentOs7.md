@@ -26,8 +26,8 @@ ONBOOT=yes
 
 *Instalamos los paquetes necesarios para conectividad a cada máquina virtual:
 
-	Net-tools para funciones red.
-	Htop para poder verificar los estados de las maquinas.
+	Net-tools        //para funciones red.
+	Htop           //para poder verificar los estados de las maquinas.
 
 *Agregamos las funcionalidades de yum a cada máquina virtual:
 
@@ -72,8 +72,7 @@ Creacion de Dashboard
 
 *Generar un archivo yml con docker compose con el siguiente contenido compose.yml:  
 
-
-services:
+  services:
   dashboard:
     image: charypar/swarm-dashboard //imagen que utilizaremos para el dashboard
     volumes:
