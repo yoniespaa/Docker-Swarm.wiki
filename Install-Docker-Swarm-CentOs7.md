@@ -1,4 +1,4 @@
-* Establecemos el hostname para cada máquina virtual
+* Establecemos el hostname para cada máquina virtual:
 
 	hostnamectl set-hostname master01
 	hostnamectl set-hostname master02
@@ -6,7 +6,7 @@
 	hostnamectl set-hostname worker01
 	hostnamectl set-hostname master02
 
-* Al momento de crear las maquinas virtuales se realiza un cambio en el archivo /etc/sysconfig/network-scripts/ifcfg-enp0s3 este puede realizarse con un nano para cambiar ONBOOT a yes, para tener conexión a internet.
+* Al momento de crear las maquinas virtuales se realiza un cambio en el archivo /etc/sysconfig/network-scripts/ifcfg-enp0s3 este puede realizarse con un nano para cambiar ONBOOT a yes, para tener conexión a internet:
 
 TYPE=Ethernet
 PROXY_METHOD=none
@@ -29,21 +29,21 @@ ONBOOT=yes
 	Net-tools para funciones red.
 	Htop para poder verificar los estados de las maquinas.
 
-* Agregamos las funcionalidades de yum a cada máquina virtual.
+* Agregamos las funcionalidades de yum a cada máquina virtual:
 
 	sudo yum install -y yum-utils device-mapper-persistent-data lvm2
 
-* Agregamos el repositorio de Docker a cada máquina virtual.
+* Agregamos el repositorio de Docker a cada máquina virtual:
 
 	sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 
-* Instalamos Docker en cada máquina virtual y lo habilitamos.
+* Instalamos Docker en cada máquina virtual y lo habilitamos:
 
 	sudo yum install -y docker-ce
 	systemctl enable docker
 	systemctl start dock
 
-* Habilitamos los puertos necesarios para poder acceder por medio de Docker Swarm a cada máquina virtual.
+* Habilitamos los puertos necesarios para poder acceder por medio de Docker Swarm a cada máquina virtual:
 
 	sudo firewall-cmd --add-port=2376/tcp --permanent
 	sudo firewall-cmd --add-port=2377/tcp –permanent
@@ -55,26 +55,26 @@ ONBOOT=yes
 
 	systemctl restart firewalld
 
-* Iniciamos el clúster de Docker Swarm en nuestro master01
+* Iniciamos el clúster de Docker Swarm en nuestro master01:
 
 	docker swarm init --advertise-addr 192.168.0.9
 
-* Solicitar los tokens de seguridad para añadir los otros nodos al clúster
+* Solicitar los tokens de seguridad para añadir los otros nodos al clúster:
 
 	docker swarm join-token manager para los Master 02 y 03
 	docker swarm join-token para los worker 01 y 02
 
-* Verificamos que todos nuestros nodos hayan sido añadidos al clúster
+* Verificamos que todos nuestros nodos hayan sido añadidos al clúster:
 
 	docker node ls
 -----------------------------------------------------------------------------
 Creacion de Dashboard
 
-* Generar un archivo yml con docker compose con el siguiente contenido 
+* Generar un archivo yml con docker compose con el siguiente contenido:
 
 vi compose.yml
-version: "3"
 
+version: "3"
 services:
   dashboard:
     image: charypar/swarm-dashboard //imagen que utilizaremos para el dashboard
@@ -94,6 +94,6 @@ services:
 
 	docker stack deploy -c compose.yml svc
 
-* creacion de replicas
+* creacion de replicas:
 
 	docker service create --replicas 1 --name helloworld -p 8080:8080 alpine ping docker.com
